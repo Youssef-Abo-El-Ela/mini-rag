@@ -1,5 +1,6 @@
 from fastapi import FastAPI
 from routes import base, data, nlp
+from utils.metrics import setup_metrics
 
 # from motor.motor_asyncio import AsyncIOMotorClient
 from helpers.config import get_settings
@@ -10,6 +11,8 @@ from sqlalchemy.ext.asyncio import create_async_engine, AsyncSession
 from sqlalchemy.orm import sessionmaker
 
 app = FastAPI()
+
+setup_metrics(app=app)
 
 
 @app.on_event("startup")
