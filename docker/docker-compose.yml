@@ -17,7 +17,7 @@ services:
       - './env/.env.app'
 
   # Nginx service
-
+  
 
   # PostgreSQL service (pgvector)
   pgvector:
