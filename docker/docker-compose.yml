@@ -17,7 +17,18 @@ services:
       - './env/.env.app'
 
   # Nginx service
-  
+  nginx:
+    image: nginx:stable-alpine3.20-perl
+    container_name: nginx
+    ports:
+      - "80:80"
+    volumes:
+      - ./nginx/default.conf:/etc/nginx/conf.d/default.conf
+    networks:
+      - backend
+    restart: always
+    depends_on:
+      - fastapi
 
   # PostgreSQL service (pgvector)
   pgvector:
@@ -119,3 +130,13 @@ services:
     networks:
       - backend
     restart: always
+
+networks:
+  backend:
+    driver: bridge
+
+volumes:
+  pgvector:
+  qdrant_data:
+  prometheus_data:
+  grafana_data:
